@@ -44,12 +44,14 @@ public sealed class GasReactionTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
-    [TestCase(Atmospherics.FireMinimumTemperatureToExist + 100f)]
-    public void TestReactPlasmaFire(float T)
+    [TestCase(Atmospherics.FireMinimumTemperatureToExist + 100f, 0.02f)]
+    [TestCase(Atmospherics.FireMinimumTemperatureToExist + 100f, 0.2f)]
+    public void TestReactPlasmaFire(float T, float ratio)
     {
         var mix = new GasMixture(Atmospherics.CellVolume){Temperature = T};
-        mix.AdjustMoles(Gas.Plasma, 10f);
-        mix.AdjustMoles(Gas.Oxygen, 90f);
+        float moles = 100f;
+        mix.AdjustMoles(Gas.Plasma, moles * ratio);
+        mix.AdjustMoles(Gas.Oxygen, moles * (1-ratio));
         runReactions(mix);
     }
 
